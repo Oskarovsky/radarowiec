@@ -65,7 +65,7 @@ func main() {
 		r.Get("/app/report.csv", h.ReportCSV)
 	})
 
-	log.Printf("Radarowiec → http://127.0.0.1%s  (demo@radarowiec.pl / demo)", cfg.Addr)
+	log.Printf("Radarowiec → http://%s  (demo@radarowiec.pl / demo)", cfg.Addr)
 	if err := http.ListenAndServe(cfg.Addr, r); err != nil {
 		log.Fatal(err)
 	}

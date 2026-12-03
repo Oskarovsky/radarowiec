@@ -41,11 +41,21 @@ supplier_nip,supplier_name,invoice_number,issue_date,name,unit,ean,qty,unit_pric
 - Billing PLN (Przelewy24)
 - Multi-user
 
+## Deploy (slyk VPS)
+
+DNS: `radarowiec.slyk.pl` **A** → `91.205.75.145`
+
+```bash
+./deploy/deploy-to-vps.sh
+```
+
+Serwis: `radarowiec.service` · port `127.0.0.1:8088` · nginx + certbot.
+
 ## Env
 
 | Zmienna | Domyślnie |
 |---------|-----------|
-| `ADDR` | `:8088` |
+| `ADDR` | `:8088` (prod: `127.0.0.1:8088`) |
 | `DB_PATH` | `data/radarowiec.db` |
 | `SESSION_SECRET` | dev secret |
-| `SECURE_COOKIES` | `0` |
+| `SECURE_COOKIES` | `0` (prod: `1`) |

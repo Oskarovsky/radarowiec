@@ -1,0 +1,27 @@
+[Unit]
+Description=Radarowiec — watchdog cen zakupu
+Documentation=https://github.com/Oskarovsky/radarowiec
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=radarowiec
+Group=radarowiec
+WorkingDirectory=/opt/radarowiec
+EnvironmentFile=-/opt/radarowiec/radarowiec.env
+Environment=ADDR=127.0.0.1:8088
+Environment=DB_PATH=/opt/radarowiec/data/radarowiec.db
+Environment=SECURE_COOKIES=1
+ExecStart=/opt/radarowiec/radarowiec
+Restart=on-failure
+RestartSec=5
+
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+ProtectHome=true
+ReadWritePaths=/opt/radarowiec/data
+
+[Install]
+WantedBy=multi-user.target
