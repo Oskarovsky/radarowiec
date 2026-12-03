@@ -20,15 +20,18 @@ GOOS=linux GOARCH=amd64 CGO_ENABLED=0 go build -o "$ROOT/bin/radarowiec-linux" .
 echo "==> Prepare remote $HOST:$REMOTE_DIR"
 "${SSH[@]}" "id radarowiec >/dev/null 2>&1 || useradd --system --home '$REMOTE_DIR' --shell /usr/sbin/nologin radarowiec
 mkdir -p '$REMOTE_DIR/data' '$REMOTE_DIR/templates' '$REMOTE_DIR/static'
+systemctl stop radarowiec 2>/dev/null || true
 chown -R radarowiec:radarowiec '$REMOTE_DIR'"
 
 echo "==> Upload binary + assets"
-"${SCP[@]}" "$ROOT/bin/radarowiec-linux" "root@$HOST:$REMOTE_DIR/radarowiec"
+"${SCP[@]}" "$ROOT/bin/radarowiec-linux" "root@$HOST:$REMOTE_DIR/radarowiec.new"
 rsync -az --delete -e "ssh -i $SSH_KEY -o BatchMode=yes" \
   "$ROOT/templates/" "root@$HOST:$REMOTE_DIR/templates/"
 rsync -az --delete -e "ssh -i $SSH_KEY -o BatchMode=yes" \
   "$ROOT/static/" "root@$HOST:$REMOTE_DIR/static/"
-"${SSH[@]}" "chmod 755 '$REMOTE_DIR/radarowiec' && chown -R radarowiec:radarowiec '$REMOTE_DIR'"
+"${SSH[@]}" "mv -f '$REMOTE_DIR/radarowiec.new' '$REMOTE_DIR/radarowiec'
+chmod 755 '$REMOTE_DIR/radarowiec'
+chown -R radarowiec:radarowiec '$REMOTE_DIR'"
 
 echo "==> Env + systemd"
 "${SSH[@]}" "if [ ! -f '$REMOTE_DIR/radarowiec.env' ]; then
@@ -53,11 +56,16 @@ echo "==> nginx vhost"
 
 if ! "${SSH[@]}" "test -f /etc/letsencrypt/live/$DOMAIN/fullchain.pem"; then
   echo "==> certbot TLS for $DOMAIN"
-  "${SSH[@]}" "certbot --nginx || { echo "WARN: certbot failed — DNS may not be ready yet"; true; } -d '$DOMAIN' --non-interactive --agree-tos -m admin@slyk.pl --redirect"
+  if ! "${SSH[@]}" "certbot --nginx -d '$DOMAIN' --non-interactive --agree-tos -m admin@slyk.pl --redirect"; then
+    echo "WARN: certbot failed (często NXDOMAIN zanim DNS się rozpropaguje)."
+    echo "Po A → 91.205.75.145:"
+    echo "  ssh root@$HOST \"certbot --nginx -d $DOMAIN --non-interactive --agree-tos -m admin@slyk.pl --redirect\""
+  fi
 else
   echo "==> TLS already present for $DOMAIN"
   "${SSH[@]}" "nginx -t && systemctl reload nginx"
 fi
 
-echo "Gotowe: https://$DOMAIN/"
+echo "Gotowe (HTTP za nginx): http://$DOMAIN/"
+echo "HTTPS po udanym certbot."
 echo "Demo: demo@radarowiec.pl / demo"
