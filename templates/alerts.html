@@ -1,0 +1,58 @@
+{{define "alerts"}}
+<!doctype html>
+<html lang="pl">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <title>{{.Title}} — Radarowiec</title>
+  <link rel="stylesheet" href="/static/app.css"/>
+</head>
+<body>
+  {{template "nav" .}}
+  <main class="wrap">
+    <div class="page-head">
+      <div>
+        <p class="eyebrow">dryf cen vs baseline</p>
+        <h1>Alerty</h1>
+      </div>
+      <div class="filters">
+        <a class="{{if eq .Status "open"}}on{{end}}" href="/app/alerts?status=open">Otwarte</a>
+        <a class="{{if eq .Status "resolved"}}on{{end}}" href="/app/alerts?status=resolved">Rozwiązane</a>
+        <a class="{{if eq .Status "all"}}on{{end}}" href="/app/alerts?status=all">Wszystkie</a>
+      </div>
+    </div>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Data</th><th>Faktura</th><th>Produkt</th><th>Dostawca</th>
+            <th>Cena</th><th>Baseline</th><th>Δ</th><th>Status</th><th></th>
+          </tr>
+        </thead>
+        <tbody>
+        {{range .Alerts}}
+          <tr>
+            <td class="mono">{{.CreatedAt}}</td>
+            <td class="mono">{{.InvoiceNumber}}</td>
+            <td>{{.ProductName}}</td>
+            <td>{{.SupplierName}}</td>
+            <td class="mono">{{printf "%.2f" .ObservedPrice}}</td>
+            <td class="mono">{{printf "%.2f" .BaselinePrice}}</td>
+            <td class="bad mono">+{{printf "%.2f" .DeltaAbs}} ({{printf "%.1f" .DeltaPct}}%)</td>
+            <td>{{.Status}}</td>
+            <td>
+              {{if eq .Status "open"}}
+              <form method="post" action="/app/alerts/{{.ID}}/resolve"><button class="linkish" type="submit">Rozwiąż</button></form>
+              {{end}}
+            </td>
+          </tr>
+        {{else}}
+          <tr><td colspan="9">Brak alertów w tym filtrze.</td></tr>
+        {{end}}
+        </tbody>
+      </table>
+    </div>
+  </main>
+</body>
+</html>
+{{end}}

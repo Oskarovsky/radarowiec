@@ -1,0 +1,26 @@
+{{define "settings"}}
+<!doctype html>
+<html lang="pl">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <title>{{.Title}} — Radarowiec</title>
+  <link rel="stylesheet" href="/static/app.css"/>
+</head>
+<body>
+  {{template "nav" .}}
+  <main class="wrap narrow">
+    <div class="page-head"><div><p class="eyebrow">progi alertów</p><h1>Reguły</h1></div></div>
+    {{if .Saved}}<p class="ok">Zapisano.</p>{{end}}
+    <form method="post" action="/app/settings" class="stack card-panel">
+      <label>Próg wzrostu (%)<input name="pct" type="number" step="0.1" value="{{printf "%.1f" .Rules.PctThreshold}}"/></label>
+      <label>Próg bezwzględny (zł)<input name="abs" type="number" step="0.01" value="{{printf "%.2f" .Rules.AbsThreshold}}"/></label>
+      <label>Okno baseline (dni)<input name="days" type="number" value="{{.Rules.BaselineDays}}"/></label>
+      <label class="check"><input type="checkbox" name="digest" value="1" {{if eq .Rules.EmailDigest 1}}checked{{end}}/> Digest e-mail (flaga MVP)</label>
+      <label>Webhook URL<input name="webhook" type="url" placeholder="https://…" value="{{.Rules.WebhookURL}}"/></label>
+      <button class="btn" type="submit">Zapisz</button>
+    </form>
+  </main>
+</body>
+</html>
+{{end}}

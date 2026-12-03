@@ -1,0 +1,5 @@
+bin/
+data/*.db
+data/*.db-*
+*.exe
+.DS_Store

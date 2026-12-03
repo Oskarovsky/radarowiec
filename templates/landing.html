@@ -1,0 +1,50 @@
+{{define "landing"}}
+<!doctype html>
+<html lang="pl">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <title>{{.Title}} — watchdog cen zakupu KSeF</title>
+  <link rel="stylesheet" href="/static/app.css"/>
+</head>
+<body class="landing">
+  <div class="scan" aria-hidden="true"></div>
+  <header class="top public">
+    <a class="brand" href="/"><b>Radarowiec</b></a>
+    <a class="btn btn-ghost" href="/login">Zaloguj</a>
+  </header>
+  <main class="hero">
+    <p class="kicker">// KSeF · ceny zakupu · alerty</p>
+    <h1>Dostawca podniósł cenę<br/><span class="accent">po cichu.</span> Ty to widzisz.</h1>
+    <p class="lead">Self-serve watchdog dryfu cen na fakturach zakupu. Baseline z 90 dni, alert przy +X% / +Y zł — zanim marża zniknie w Excelu.</p>
+    <div class="hero-actions">
+      <a class="btn" href="/login">Otwórz demo</a>
+      <a class="btn btn-ghost" href="#jak">Jak działa</a>
+    </div>
+    <div class="terminal" aria-hidden="true">
+      <span class="prompt">$</span> alert: Mąka tortowa 25kg · Młyn Polska · <b>+12.0%</b> vs mediana 90d
+    </div>
+  </main>
+  <section id="jak" class="section">
+    <h2><span class="sec-no">01</span> co to jest</h2>
+    <p>Nie zastępujemy księgowości. Czytamy pozycje faktur zakupu, budujemy odcisk produktu i porównujemy cenę jednostkową do mediany historycznej (albo cennika kontraktowego).</p>
+  </section>
+  <section class="section">
+    <h2><span class="sec-no">02</span> dla kogo</h2>
+    <p>SME z 5–200 powtarzalnymi dostawcami: hurtownie, sklepy, producenci, warsztaty, e-commerce private-label. Kupujący / właściciel — nie pełne ERP.</p>
+  </section>
+  <section class="section">
+    <h2><span class="sec-no">03</span> cennik (hipoteza)</h2>
+    <div class="cards">
+      <article class="card"><span class="tag">start/</span><h3>149 zł netto/mc</h3><p>1 NIP · e-mail digest · import CSV · alerty</p></article>
+      <article class="card"><span class="tag">pro/</span><h3>299 zł netto/mc</h3><p>Webhook · cenniki kontraktowe · multi-user · API</p></article>
+    </div>
+  </section>
+  <footer class="foot">
+    <span>© 2026 Radarowiec</span>
+    <span>·</span>
+    <span>MVP · demo bez prawdziwego KSeF tokenu</span>
+  </footer>
+</body>
+</html>
+{{end}}

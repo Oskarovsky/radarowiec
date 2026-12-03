@@ -1,0 +1,38 @@
+{{define "invoices"}}
+<!doctype html>
+<html lang="pl">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <title>{{.Title}} — Radarowiec</title>
+  <link rel="stylesheet" href="/static/app.css"/>
+</head>
+<body>
+  {{template "nav" .}}
+  <main class="wrap">
+    <div class="page-head">
+      <div><p class="eyebrow">zakup</p><h1>Faktury</h1></div>
+      <a class="btn" href="/app/import">Import CSV</a>
+    </div>
+    {{if .Flash}}<p class="ok">{{.Flash}}</p>{{end}}
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Data</th><th>Numer</th><th>Dostawca</th><th>Pozycje</th><th>Netto</th><th>Źródło</th></tr></thead>
+        <tbody>
+        {{range .Invoices}}
+          <tr>
+            <td class="mono">{{.IssueDate}}</td>
+            <td class="mono">{{.Number}}</td>
+            <td>{{.SupplierName}}</td>
+            <td>{{.LineCount}}</td>
+            <td class="mono">{{printf "%.2f" .TotalNet}} zł</td>
+            <td class="mono">{{.Source}}</td>
+          </tr>
+        {{end}}
+        </tbody>
+      </table>
+    </div>
+  </main>
+</body>
+</html>
+{{end}}

@@ -1,0 +1,15 @@
+{{define "nav"}}
+<header class="top">
+  <a class="brand" href="/app"><b>Radarowiec</b></a>
+  <nav>
+    <a href="/app">Dashboard</a>
+    <a href="/app/alerts">Alerty</a>
+    <a href="/app/suppliers">Dostawcy</a>
+    <a href="/app/invoices">Faktury</a>
+    <a href="/app/import">Import</a>
+    <a href="/app/settings">Reguły</a>
+    <a href="/app/report.csv">Raport CSV</a>
+  </nav>
+  <form method="post" action="/logout"><button type="submit" class="linkish">Wyloguj</button></form>
+</header>
+{{end}}

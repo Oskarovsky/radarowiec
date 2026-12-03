@@ -1,0 +1,27 @@
+{{define "import"}}
+<!doctype html>
+<html lang="pl">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <title>{{.Title}} — Radarowiec</title>
+  <link rel="stylesheet" href="/static/app.css"/>
+</head>
+<body>
+  {{template "nav" .}}
+  <main class="wrap narrow">
+    <div class="page-head"><div><p class="eyebrow">CSV · później KSeF API</p><h1>Import faktur zakupu</h1></div></div>
+    {{if .Error}}<p class="error">{{.Error}}</p>{{end}}
+    <form method="post" action="/app/import" enctype="multipart/form-data" class="stack card-panel">
+      <label>Plik CSV<input type="file" name="file" accept=".csv,text/csv" required/></label>
+      <button class="btn" type="submit">Wgraj i przelicz alerty</button>
+    </form>
+    <pre class="todo">kolumny:
+supplier_nip,supplier_name,invoice_number,issue_date,name,unit,ean,qty,unit_price,net_amount
+
+przykład:
+5210001111,Młyn Polska,FV/2026/1,2026-11-01,Mąka tortowa 25kg,worek,5901234000011,10,62.40,624.00</pre>
+  </main>
+</body>
+</html>
+{{end}}

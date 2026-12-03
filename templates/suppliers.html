@@ -1,0 +1,43 @@
+{{define "suppliers"}}
+<!doctype html>
+<html lang="pl">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <title>{{.Title}} — Radarowiec</title>
+  <link rel="stylesheet" href="/static/app.css"/>
+</head>
+<body>
+  {{template "nav" .}}
+  <main class="wrap">
+    <div class="page-head"><div><p class="eyebrow">allow / ignore</p><h1>Dostawcy</h1></div></div>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>NIP</th><th>Nazwa</th><th>Otwarte alerty</th><th>Śr. Δ%</th><th></th></tr></thead>
+        <tbody>
+        {{range .Suppliers}}
+          <tr class="{{if eq .Ignored 1}}dim{{end}}">
+            <td class="mono">{{.NIP}}</td>
+            <td>{{.Name}}</td>
+            <td>{{.AlertCount}}</td>
+            <td>{{printf "%.1f" .AvgDelta}}</td>
+            <td>
+              <form method="post" action="/app/suppliers/{{.ID}}/ignore">
+                {{if eq .Ignored 1}}
+                  <input type="hidden" name="ignored" value="0"/>
+                  <button class="linkish" type="submit">Włącz</button>
+                {{else}}
+                  <input type="hidden" name="ignored" value="1"/>
+                  <button class="linkish" type="submit">Ignoruj</button>
+                {{end}}
+              </form>
+            </td>
+          </tr>
+        {{end}}
+        </tbody>
+      </table>
+    </div>
+  </main>
+</body>
+</html>
+{{end}}

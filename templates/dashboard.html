@@ -1,0 +1,70 @@
+{{define "dashboard"}}
+<!doctype html>
+<html lang="pl">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <title>{{.Title}} — Radarowiec</title>
+  <link rel="stylesheet" href="/static/app.css"/>
+</head>
+<body>
+  {{template "nav" .}}
+  <main class="wrap">
+    <div class="page-head">
+      <div>
+        <p class="eyebrow">{{.Company.Name}} · NIP {{.Company.NIP}}</p>
+        <h1>Dashboard</h1>
+      </div>
+      <a class="btn" href="/app/import">Import CSV</a>
+    </div>
+    <div class="kpi">
+      <div class="kpi-card"><span>Otwarte alerty</span><strong>{{.Stats.OpenAlerts}}</strong></div>
+      <div class="kpi-card"><span>Śr. wzrost (open)</span><strong>{{printf "%.1f" .Stats.AvgOpenDelta}}%</strong></div>
+      <div class="kpi-card"><span>Dostawcy</span><strong>{{.Stats.Suppliers}}</strong></div>
+      <div class="kpi-card"><span>Faktury</span><strong>{{.Stats.Invoices}}</strong></div>
+    </div>
+    <div class="grid-2">
+      <section>
+        <h2>Ostatnie alerty</h2>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Produkt</th><th>Dostawca</th><th>Δ%</th><th></th></tr></thead>
+            <tbody>
+            {{range .Stats.RecentAlerts}}
+              <tr>
+                <td>{{.ProductName}}</td>
+                <td>{{.SupplierName}}</td>
+                <td class="bad">+{{printf "%.1f" .DeltaPct}}%</td>
+                <td><a href="/app/alerts">szczegóły</a></td>
+              </tr>
+            {{else}}
+              <tr><td colspan="4">Brak alertów — importuj faktury lub poczekaj na dryf.</td></tr>
+            {{end}}
+            </tbody>
+          </table>
+        </div>
+      </section>
+      <section>
+        <h2>Inflacja dostawców (30 dni)</h2>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Dostawca</th><th>Alerty</th><th>Śr. Δ%</th></tr></thead>
+            <tbody>
+            {{range .Stats.TopInflation}}
+              <tr>
+                <td>{{.SupplierName}}</td>
+                <td>{{.AlertCount}}</td>
+                <td class="bad">+{{printf "%.1f" .AvgDeltaPct}}%</td>
+              </tr>
+            {{else}}
+              <tr><td colspan="3">Brak danych.</td></tr>
+            {{end}}
+            </tbody>
+          </table>
+        </div>
+      </section>
+    </div>
+  </main>
+</body>
+</html>
+{{end}}
